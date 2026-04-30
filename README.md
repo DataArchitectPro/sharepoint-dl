@@ -16,7 +16,7 @@ Unlike some multi-connection download managers targeting the same **`download.as
 ## Install
 
 ```bash
-git clone https://github.com/<USERNAME>/sharepoint-dl.git
+git clone https://github.com/DataArchitectPro/sharepoint-dl.git
 cd sharepoint-dl
 make install PREFIX="$HOME/.local"
 ```
@@ -73,16 +73,25 @@ make uninstall PREFIX="$HOME/.local"
 
 ## Publish to GitHub (first time)
 
-Install and log in: **`gh auth login`** (see [GitHub CLI](https://cli.github.com/)).
+1. Install [GitHub CLI](https://cli.github.com/) and run **`gh auth login`**, or export **`GITHUB_TOKEN`** / **`GH_TOKEN`** (classic token with **`repo`** scope, or fine‑grained equivalent).
 
-From the project directory:
+2. From the project directory:
 
 ```bash
 cd /path/to/sharepoint-dl
+./tools/publish-github.sh
+```
+
+This creates a **public** repo **`sharepoint-dl`**, sets **`origin`**, and pushes **`main`**.  
+Override repo name: **`REPO_NAME=other-name ./tools/publish-github.sh`**
+
+Manual equivalent:
+
+```bash
 gh repo create sharepoint-dl --public --source=. --remote=origin --push
 ```
 
-If the name is taken, choose another name instead of **`sharepoint-dl`**. Then replace **`<USERNAME>`** in the clone URL at the top of this file with your GitHub login.
+The clone URL above matches the GitHub user detected on this workstation (**DataArchitectPro**). Forks should change the URL.
 
 ## License
 

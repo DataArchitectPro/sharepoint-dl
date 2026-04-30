@@ -15,7 +15,7 @@
 ## Установка
 
 ```bash
-git clone https://github.com/<USERNAME>/sharepoint-dl.git
+git clone https://github.com/DataArchitectPro/sharepoint-dl.git
 cd sharepoint-dl
 make install PREFIX="$HOME/.local"
 ```
@@ -61,15 +61,24 @@ make uninstall PREFIX="$HOME/.local"
 
 ## Публикация на GitHub
 
-1. Установите **GitHub CLI** и выполните вход: **`gh auth login`**
-2. В каталоге проекта:
+1. Установите [GitHub CLI](https://cli.github.com/), выполните **`gh auth login`**, либо экспортируйте **`GITHUB_TOKEN`** / **`GH_TOKEN`** (классический токен с правом **`repo`** или fine‑grained с доступом к репозиториям).
+
+2. В корне проекта:
 
 ```bash
 cd /path/to/sharepoint-dl
+./tools/publish-github.sh
+```
+
+Скрипт создаёт **публичный** репозиторий **`sharepoint-dl`**, настраивает **`origin`** и пушит **`main`**. Другое имя репозитория: **`REPO_NAME=другое-имя ./tools/publish-github.sh`**
+
+Вручную то же самое:
+
+```bash
 gh repo create sharepoint-dl --public --source=. --remote=origin --push
 ```
 
-Если имя занято — укажите другое вместо **`sharepoint-dl`**. После создания замените **`<USERNAME>`** в URL клонирования выше на свой логин GitHub.
+URL клонирования выше соответствует пользователю, с которым на этой машине настроен доступ по SSH (**DataArchitectPro**). Для форков замените пользователя в URL.
 
 ## Лицензия
 
