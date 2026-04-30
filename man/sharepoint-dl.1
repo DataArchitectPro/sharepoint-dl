@@ -1,0 +1,95 @@
+.TH SHAREPOINT-DL 1 "2026\-04\-30" "sharepoint\-dl 1.0.0" "User commands"
+.SH NAME
+sharepoint\-dl \- parallel download from SharePoint/OneDrive URLs (HTTP Range, curl HTTP/1.1)
+.SH SYNOPSIS
+.B sharepoint\-dl
+.I [OPTIONS]
+.I cookies|"@token"
+.I url
+.I output\-file
+.RI [chunks]
+
+.B sharepoint\-dl browse\-cookies
+.RI [args...]
+.SH DESCRIPTION
+.B sharepoint\-dl
+downloads one file using parallel
+.I Range:
+requests (\fBHTTP/1.1\fP, \fBcurl\fP), merges parts in byte order.
+
+Use this when aria2/multi\-socket tools save HTML errors from certain
+\fBdownload.aspx\fP URLs.
+.SH OPTIONS
+.TP 12
+\fB\-h\fP, \fB\-\-help\fP
+Full help (\fIrussian\fR, embedded in script).
+.TP 12
+\fB\-\-version\fP
+Print version.
+.TP 12
+\fB\-p\fP, \fB\-\-parts\fP \fIN\fP
+Parallel chunk count (default 8; overrides positional \fIchunks\fP).
+.TP 12
+\fB\-\-merge\-cookies\fP
+With \fB@\fPtokens, adds browser_cookie3 \fB\-\-merge\-all\fP as last fallback.
+.TP 12
+\fB\-\-keep\-chunks\fP
+Keep temporary \fI*.chunks.*\fP directory after success.
+.TP 12
+\fB\-\-cookie\-domain\fP \fISTR\fP
+Host substring for browser lookup (default sharepoint.com).
+.TP 12
+\fB\-v\fP, \fB\-\-verbose\fP
+Print each chunk byte size after download.
+.SH ARGUMENTS
+.TP 12
+.I cookies|"@token"
+Netscape cookie file, or tokens: \fB@auto\fP / \fB@browser\fP, \fB@chrome\fP,
+\fB@chromium\fP, \fB@firefox\fP, \fB@edge\fP, \fB@brave\fP, \fB@librewolf\fP,
+\fB@opera\fP, \fB@opera_gx\fP, \fB@vivaldi\fP, \fB@arc\fP.
+
+\fB@\fP tokens need Python venv:
+.I $XDG_DATA_HOME/sharepoint\-dl/venv
+(normally ~/.local/share/\fIsharepoint\-dl/venv\fP).
+
+.TP 12
+.I url
+Full https URL (often includes \fIdownload.aspx\fR).
+
+.TP 12
+.I output\-file
+Destination filename.
+
+.TP 12
+.RI [chunks]
+Optional integer if not using \fB\-p\fP.
+.SH SUBCOMMAND browse\-cookies
+Runs shipped \fBcookies\-export.py\fP (same Python venv as downloads).
+
+Example:
+
+.nf
+    sharepoint\-dl browse\-cookies --browser firefox sharepoint.com -o ~/c.txt
+
+.fi
+.SH ENVIRONMENT
+\fBCOOKIE_DOMAIN\fP \fBCOOKIE_MERGE_ALL\fP \fBKEEP_CHUNKS\fP \fBVERBOSE\fP mirror flags.
+\fBTMPDIR\fP for ephemeral cookie dumps.
+.SH FILES
+\fIPREFIX\fP/share/sharepoint\-dl/ \(em program files
+
+\fIPREFIX\fP/bin/sharepoint\-dl \(em symlink to main bash
+
+Python venv: \(hy
+.I $XDG_DATA_HOME/sharepoint\-dl/venv
+(normally ~/.local/share/sharepoint\-dl/venv ).
+.SH LIMITS
+Chunk count at most \fI999\fP (three-digit part filenames).
+Server needs \fBContent\-Length\fP and workable \fB206\fP ranges.
+Treat cookie files like secrets.
+.SH EXAMPLE
+.nf
+    sharepoint\-dl @auto 'https://\&...\&download.aspx\&...\&' out.bin\fI 16\fR
+.fi
+.SH SEE ALSO
+\fBcurl\fP\fR(1)
