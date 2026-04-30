@@ -59,6 +59,18 @@ sharepoint-dl browse-cookies --browser firefox sharepoint.com -o ./cookies.txt
 make uninstall PREFIX="$HOME/.local"
 ```
 
+## Публикация на GitHub
+
+1. Установите **GitHub CLI** и выполните вход: **`gh auth login`**
+2. В каталоге проекта:
+
+```bash
+cd /path/to/sharepoint-dl
+gh repo create sharepoint-dl --public --source=. --remote=origin --push
+```
+
+Если имя занято — укажите другое вместо **`sharepoint-dl`**. После создания замените **`<USERNAME>`** в URL клонирования выше на свой логин GitHub.
+
 ## Лицензия
 
 MIT — см. файл [LICENSE](LICENSE).

@@ -71,6 +71,19 @@ Treat Netscape cookie files like passwords. Do not commit them or paste them int
 make uninstall PREFIX="$HOME/.local"
 ```
 
+## Publish to GitHub (first time)
+
+Install and log in: **`gh auth login`** (see [GitHub CLI](https://cli.github.com/)).
+
+From the project directory:
+
+```bash
+cd /path/to/sharepoint-dl
+gh repo create sharepoint-dl --public --source=. --remote=origin --push
+```
+
+If the name is taken, choose another name instead of **`sharepoint-dl`**. Then replace **`<USERNAME>`** in the clone URL at the top of this file with your GitHub login.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
